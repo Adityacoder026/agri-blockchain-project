@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriChain - Blockchain Agricultural Supply Chain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="logo">🌿 AgriChain</div>
+      <a href="#track" class="nav-btn">Track Product</a>
+    </nav>
+
+    <div class="hero-content">
+      <div>
+        <p class="badge">🔐 Blockchain Enabled Agriculture System</p>
+        <h1>Transparent Agricultural Supply Chain Management</h1>
+        <p class="hero-text">
+          Track farm products from farmer to customer using secure blockchain records.
+        </p>
+        <div class="hero-buttons">
+          <a href="#add" class="primary-btn">Add Product</a>
+          <a href="#records" class="secondary-btn">Blockchain Records</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Product Journey</h3>
+        <p class="product-id">Product ID: <b>P101</b></p>
+        <div class="mini-step">👨‍🌾 Farmer Added Product</div>
+        <div class="mini-step">🚚 Sent to Distributor</div>
+        <div class="mini-step">🏪 Ready for Customer</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="features">
+      <div class="feature-card">👨‍🌾 <h3>Farmer</h3><p>Adds crop details.</p></div>
+      <div class="feature-card">🚚 <h3>Distributor</h3><p>Updates transport status.</p></div>
+      <div class="feature-card">🏬 <h3>Warehouse</h3><p>Stores product details.</p></div>
+      <div class="feature-card">🔍 <h3>Customer</h3><p>Tracks product history.</p></div>
+    </section>
+
+    <section class="dashboard">
+      <div class="form-box" id="add">
+        <h2>Add New Product</h2>
+        <form id="addProductForm">
+          <input type="text" id="productName" placeholder="Product Name, e.g. Rice" required />
+          <input type="text" id="farmerName" placeholder="Farmer Name" required />
+          <input type="text" id="location" placeholder="Farm Location" required />
+          <input type="text" id="quantity" placeholder="Quantity, e.g. 50 kg" required />
+          <button type="submit">Save Product</button>
+        </form>
+
+        <hr />
+
+        <h2>Update Supply Status</h2>
+        <form id="updateStatusForm">
+          <input type="text" id="updateProductId" placeholder="Product ID, e.g. P101" required />
+          <input type="text" id="currentOwner" placeholder="Current Owner, e.g. Distributor" required />
+          <select id="status" required>
+            <option value="">Select Status</option>
+            <option>Added by Farmer</option>
+            <option>Picked by Distributor</option>
+            <option>Stored in Warehouse</option>
+            <option>Ready at Retailer</option>
+            <option>Delivered to Customer</option>
+          </select>
+          <input type="text" id="currentLocation" placeholder="Current Location" required />
+          <button type="submit">Add Blockchain Record</button>
+        </form>
+      </div>
+
+      <div class="track-box" id="track">
+        <h2>Track Product</h2>
+        <div class="search-row">
+          <input type="text" id="trackProductId" placeholder="Enter Product ID" />
+          <button onclick="trackProduct()">Search</button>
+        </div>
+        <div id="trackResult" class="track-result">
+          <p>Enter product ID to view journey.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="records" id="records">
+      <h2>Blockchain Records</h2>
+      <p>Each product activity creates a secure block with previous hash and current hash.</p>
+      <div id="blockchainRecords" class="record-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AgriChain Project | Blockchain-Enabled Agricultural Supply Chain Management</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
