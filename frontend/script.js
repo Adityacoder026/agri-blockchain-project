@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000";
+const API_URL = "https://agri-blockchain-project-1.onrender.com";
 
 document.getElementById("addProductForm").addEventListener("submit", async function (e) {
   e.preventDefault();
